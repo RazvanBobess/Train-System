@@ -1,0 +1,170 @@
+/*BOBES RAZVAN - 315CB*/
+-tcoada.h :
+        TC2 :
+        -reprezinta o structura care va contine un sir de caractere
+        -(pentru a salva comenzile citite din fisier)
+
+        TVagon2 si *TL2 :
+        - structura cu label "vagon" care va reprezenta o lista dublu inlantuita
+        circulara care contine informatii despre un vagon / intreg trenul
+        - urm -> reprezinta urmatorul vagon din tren
+        - pre -> reprezinta vagonul anterior din tren
+        - crt -> structura vagon de tip pointer care puncteaza spre vagon 
+        in care se afla mecanicul
+
+        TLista si *Tll :
+        -O structura cu label-ul "lista" care reprezinta o lista dublu inlantuita
+        care contine informatii despre o comanda din coada + comanda anterioara +
+        comanda urmatoare
+        - TC2 info -> retine un sir de caractere pentru a retine o singura comanda
+        din coada
+        - struct lista *pre -> puncteaza spre comanda anterioara din lista
+        - struct lista *urm -> puncteaza spre comanda urmatoare din lista
+
+        TCoada :
+        - O structura cu label "coada" care contine informatii despre prima comanda
+        din lista + ultima comanda din lista
+        - Tll sf -> puncteaza spre ultima comanda din lista
+        - Tll inc -> puncteaza spre prima comanda din lista
+
+        TTren2 :
+        - O structura care contine o lista dublu circulara cu santinela si un poimter catre vagonul in care se afla mecanicul
+
+-UPDATE.c :
+        TL2 InitTs() :
+        -creeaza o lista cu santinela de tip TL2, notata cu s;
+        -se verifica daca alocarea a avut loc cu succes, in caz negativ se returneaza NULL;
+        -functia returneaza santinela;
+
+        TL2 InitTtot() :
+        -creeaza o lista noua aux, care va reprezenta primul vagon din tren
+        -folosim variabila a care va reprezenta trenul fara niciun vagon;
+        -se verifica daca alocarea s-a realizat, in caz contrar se returneaza NULL;
+        -facem legaturile dintre vagon si santinela
+        -functia returneaza variabila 'a' care va reprezenta trenul cu un singur vagon
+
+        TCoada* InitQL() :
+        - Initializeaza o coada de tip TCoada
+        - Aloca o zona de memorie pentru un element de acest tip
+        - In cazul in care alocarea nu are succes, se intrerupe rularea
+        - c->inc si c->sf sunt declarate cu valoarea NULL 
+        - Returneaza coada c
+
+        void InitLComenzi(TCoada *c, char *cuv) :
+        - Functia primeste ca parametrii : o coada c, unde se va introduce un nou 
+        element si char *cuv, care reprezinta comanda care se va insera in coada, la
+        sfarsitul ei
+        - Initializam un element l de tip Tll, pentru care vom aloca o zona de memorie,
+        iar in cazul in care alocarea nu are succes, intrerupem rularea functiei
+        - l->pre si l->urm primesc NULL (momentan nu puncteaza catre o zona de memorie)
+        - verificam daca coada c este, pe rand :
+                - o coada vida, in caz afirmativ, c->inc si c->sf puncteaza catre l
+                - o coada cu un singur element, atunci elementul l va deveni ultimul element
+                din lista, se leaga de elementul deja existent din coada
+                - o coada cu mai multe elemente, elementul l devine ultimul element din
+                coada, se leaga de elemntul c->sf
+        
+        void MOVE_LEFT(TL2 a) :
+        - Functia primeste ca parametru o variabila "a" de tip TL2 
+        - Verificam daca elementul anterior este santinela trenului
+        - In caz afirmativ, mutam mecanicul in ultimul vagon din structura
+        - Altfel, mutam mecanicul in vagonul din stanga a structurii
+
+        void WRITEC(TL2 a, char x) :
+        - Functia primeste ca parametru o lista "a" de tip TL2 si o variabila
+        char "x"
+        - Functia suprascrie informatia din vagonul in care se afla mecanicul folosind
+        variabila "x"
+
+        void CLEAR_CELL(TL2 a) :
+        - Functia primeste ca parametru o lista "a" de tip TL2
+        - Functia sterge vagonul in care se afla mecanicul, reface legaturile dintre
+        vagoane si muta mecanicul in vagonul din stanga
+        - In primul rand, verificam daca in lista avem un singur element; In caz
+        afirmativ, readucem structura in starea initiala si eliberam zona de memorie
+        in care se afla elementul "aux" / ultimul vagon din tren
+        - Daca singurul element ramas din structura este santinela, atunci intrerupem
+        rularea functiei
+        - Altfel, refacem legaturile dintre vagoanele alaturate, mutam mecanicul in vagonul
+        din stanga si eliberam zona de memorie
+
+        void CLEAR_ALL(TL2 a) :
+        - Functia primeste ca parametru o lista "a" de tip TL2 
+        - Functia sterge toate vagoanele din lista
+        - Folosi auxiliarele :
+                - aux -> retine primul element din lista
+                - p -> puncteaza catre urmatorul element, dupa aux
+                - ult -> puncteaza catre p->urm (il folosim pentru  a reface
+                legatura dintre elementele din lista)
+        - Verificam daca lista contine un singur element, in caz afirmativ, intrerupem
+        rularea functiei
+        - Verificam daca avem doua elemente in lista, in caz afirmativ, vom rupe
+        legatura dintre vagoane si eliberam zona de memorie ocupate de p
+        - Altfel, cat timp variabila p este diferita de santinela, refacem legatura
+        dintre vagoane si eliberam zona de memorie ocupate de variabila p
+
+        void INSERT_RIGHT(TL2 a) :
+        - Functia primeste ca parametru o lista "a" de tip TL2
+        - Alocam o zona de memorie pentru o variabila de tip TL2 "aux" care va
+        reprezenta un vagon pe care il vom insera in dreapta vagonului curent
+        - In cazul in care nu putem sa alocam o zona de memorie pentru variabila,
+        intrerupem rularea functiei
+        - Am declarat fiecare parametru pentru structura "aux"
+        - Facem legatura dintre noul element pe care il vom insera, vagonul curent in care
+        se afla mecanicul si vagonul din dreapta a vagonului curent
+
+        void MOVE_RIGHT(TL2 a) :
+        - Functia primeste ca parametru o lista "a" de tip TL2
+        - Functia verifica daca vagonul in care se afla mecanicul este ultimul vagon
+        din tren
+        - In caz afirmativ, se aloca o zona de memorie pentru un nou element si se leaga
+        de vagonul curent si santinela, apoi se muta mecanicul in vagonul din dreapta
+        - Altfel, se muta mecanicul in vagonul din dreapta
+
+        void INSERT_LEFT(TL2 a) :
+        - Functia primeste ca parametru o lista "a" de tip TL2
+        - Functia insereeaza in partea stanga a vagonului curent un alt vagon
+        - Se verifica cazul in care vagonul curent este primul vagon din tren,
+        In caz afirmativ, se printeaza mesajul "ERROR" si se incheie executia functiei
+        - Altfel, alocam o zona de memorie pentru noul vagon, numit "aux", si refacem
+        legaturile dintre vagoane
+
+        void SEARCH(TL2 a, char *cuv) :
+        - Functia cauta in lista "a" sirul de caractere "cuv"
+        - Folosim un auxiliar "aux" care porneste de la "a->crt"
+        - verificam daca caracterul din a->mecanic se potriveste cu primul caraacter din "cuv"
+        - parcurg lista pana cand gasesc sirul de caractere dorit,
+        - daca nu se gaseste sirul de caractere, mecanicul ramane in vagonul original si se afiseaza mesajul "ERROR"
+
+        void SEARCH_RIGHT(TTren2 a, char *cuv, FILE *out) :
+        - functia cauta, de pe pozitia mecanului, spre dreapta, pana cand ajunge la santinela, sirul de caractere dorit
+        - in cazul in care se gaseste sirul de caractere, mecanicul se va pozitiona in vagonul corespunzator ultimului caracter din sir
+        - altfel, mecanicul ramane in vagonul initial si se afiseaza mesajul "ERROR"
+
+        void SEARCH_LEFT(TTren2 a, char *cuv, FILE *out) :
+        - functia cauta, de pe pozitia mecanului, spre stanga, pana cand ajunge la santinela, sirul de caractere dorit
+        - in cazul in care se gaseste sirul de caractere, mecanicul se va pozitiona in vagonul corespunzator ultimului caracter din sir
+        - altfel, mecanicul ramane in vagonul initial si se afiseaza mesajul "ERROR"
+
+        void SWITCH(TCoada *c) :
+        - functia primeste ca parametru o coada
+        - functia inverseaza ordinea comenzilor din lista
+
+        void EXECUTE(TCoada *c, TTren2 a, FILE *out) :
+        - functia primeste ca parametrii o lista dublu inlantuita circulara a (tren), o coada dublu circulara c (coada) si fisierul de iesire
+        - functia apeleaza prima comanda din lista si o executa
+        - la sfarsit, extragem comanda folosita
+
+        void FREE_COADA(TCoada **c) :
+        - functia elimina comenzile ramase in coada si elibereaza zona ocupata de coada
+
+main.c :
+        - deschidem fisierele "tema1.in" (format "r") si "tema1.out" (format "w");
+        - verifcam daca fisierele s-au deschis cu succes
+        - declaram variabilele tren si coada, care vor reprezenta lista dublu inlantuita circulara cu santinela de tip tren, respectiv o lista dublu inlantuita de tip coada
+        - citim din fisierul de input "in" numarul de comenzi care vor fi executate
+        - apoi citim din fisier toate comenzile; verificam daca sunt de tip SHOW, SHOW_CURRENT, SWITCH sau EXECUTE
+        - in caz contrar, le introducem in coada
+        - eliberam zona de memorie ocupata de tren
+        - eliberam zona de memorie ocupata de coada
+        - incheiem executia programului 
